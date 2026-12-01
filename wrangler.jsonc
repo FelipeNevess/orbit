@@ -1,0 +1,9 @@
+// Cloudflare Workers (site estático, sem build): `npx wrangler deploy` publica a pasta.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "orbit-demo",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  }
+}

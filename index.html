@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ORBIT ONE</title>
+  <meta name="description" content="ORBIT ONE is a concept phone in titanium. Scroll once and watch the light travel all the way around it.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ORBIT ONE">
+  <meta property="og:description" content="Technology, beyond the ordinary. A concept phone, seen in one full orbit of light.">
+  <meta property="og:locale" content="en_US">
+
+  <script>
+    (function (c) {
+      c.add('js');
+      // Modules and textures are blocked on file://, so show the still version.
+      if (location.protocol === 'file:') c.add('no-webgl', 'is-file');
+    })(document.documentElement.classList);
+  </script>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zalando-sans-expanded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {"imports":{"three":"./assets/vendor/three.min.js","three/addons":"./assets/vendor/three-addons.min.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <svg id="hud" aria-hidden="true"></svg>
+  <div id="hud-labels" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#arrival" aria-label="ORBIT ONE">
+      <svg viewBox="0 0 210 20" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M15.6 2.4A11 8 0 1 0 22.9 9"/>
+          <path d="M31 18V2H44.5A4.6 4.6 0 0 1 44.5 11.2H31M42 11.2 50 18"/>
+          <path d="M58 2V18H71.5A4.05 4.05 0 0 0 71.5 9.9H58M71 9.9A3.95 3.95 0 0 0 71 2H58"/>
+          <path d="M84.5 2V18"/>
+          <path d="M92 2H112M102 2V18"/>
+          <ellipse cx="146" cy="10" rx="11" ry="8"/>
+          <path d="M165.5 18V2L184.5 18V2"/>
+          <path d="M209 2H193V18H209M193 10H206"/>
+        </g>
+        <path class="wordmark-divider" d="M123.5 0V20" stroke="currentColor"/>
+        <circle class="wordmark-satellite" cx="20.2" cy="4.7" r="2.4"/>
+      </svg>
+    </a>
+    <p class="counter" aria-hidden="true"><span class="counter-mask"><span id="scene-current">01</span></span> — 05</p>
+  </header>
+
+  <nav class="orbit-nav" aria-label="Chapters">
+    <svg class="orbit-arc" viewBox="0 0 64 440" width="64" height="440" aria-hidden="true" focusable="false">
+      <path class="orbit-base" d="M51 20A108 260 0 0 0 51 420"/>
+      <path id="orbit-progress" d="M51 20A108 260 0 0 0 51 420" pathLength="1"/>
+      <circle id="orbit-dot" cx="51" cy="20" r="3.5"/>
+    </svg>
+    <ul class="orbit-stops">
+      <li><a href="#arrival" data-nav="0" style="--at:0" aria-current="true"><span>Arrival</span></a></li>
+      <li><a href="#design" data-nav="1" style="--at:.25"><span>Design</span></a></li>
+      <li><a href="#display" data-nav="2" style="--at:.5"><span>Display</span></a></li>
+      <li><a href="#performance" data-nav="3" style="--at:.75"><span>Performance</span></a></li>
+      <li><a href="#final" data-nav="4" style="--at:1"><span>Finale</span></a></li>
+    </ul>
+    <i id="orbit-bar" aria-hidden="true"></i>
+  </nav>
+
+  <main id="story">
+    <section class="chapter" id="arrival" data-chapter="0">
+      <div class="copy copy--arrival">
+        <h1 class="sr-only" tabindex="-1">ORBIT ONE</h1>
+        <p class="tagline" data-anim>Technology, beyond the ordinary.</p>
+        <p class="scroll-hint" data-anim><span>Scroll to begin</span><i class="scroll-line" aria-hidden="true"></i></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="design" data-chapter="1">
+      <div class="copy copy--design">
+        <h2 tabindex="-1">
+          <span class="line"><span class="line-inner" data-anim>Precision</span></span>
+          <span class="line"><span class="line-inner" data-anim>in every</span></span>
+          <span class="line"><span class="line-inner" data-anim>detail.</span></span>
+        </h2>
+        <p class="body" data-anim><span class="sentence">One block of titanium, milled for eleven hours.</span> <span class="sentence">Then polished until the edge disappears.</span></p>
+        <ul class="sr-only">
+          <li>7.9 mm, rim to rim</li>
+          <li>Grade 5 titanium, brushed along the grain</li>
+          <li>Three lenses: 14, 28 and 85 mm</li>
+          <li>11.5 mm corner radius</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="display" data-chapter="2">
+      <div class="copy copy--display">
+        <h2 tabindex="-1">
+          <span class="line"><span class="line-inner" data-anim>A new</span></span>
+          <span class="line"><span class="line-inner" data-anim>perspective.</span></span>
+        </h2>
+        <p class="body" data-anim><span class="sentence">6.7 inches of light, edge to edge.</span> <span class="sentence">It wakes before you ask.</span></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="performance" data-chapter="3">
+      <div class="copy copy--performance">
+        <h2 tabindex="-1">
+          <span class="line"><span class="line-inner" data-anim>Power.</span></span>
+          <span class="line"><span class="line-inner" data-anim>Without limits.</span></span>
+        </h2>
+        <ul class="features">
+          <li data-feature="0" data-anim><strong>120Hz OLED</strong> <span>A new frame every 8.3&nbsp;milliseconds.</span></li>
+          <li data-feature="1" data-anim><strong>Titanium Architecture</strong> <span>Half the weight of steel, none&nbsp;of&nbsp;the&nbsp;give.</span></li>
+          <li data-feature="2" data-anim><strong>Neural Performance</strong> <span>Forty trillion operations&nbsp;a&nbsp;second.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="final" data-chapter="4">
+      <div class="copy copy--final">
+        <h2 tabindex="-1">
+          <span class="line"><span class="line-inner" data-anim>Meet</span></span>
+          <span class="line"><span class="line-inner" data-anim>ORBIT ONE.</span></span>
+        </h2>
+        <div class="final-foot">
+          <div class="cta-wrap" data-anim>
+            <button id="cta" class="cta" type="button">
+              <span class="cta-orbit" aria-hidden="true"><i class="cta-glow"></i><i class="cta-wash"></i><i class="cta-dot"></i></span>
+              <span class="cta-label">Explore the future</span>
+            </button>
+          </div>
+          <p class="fine" data-anim>Concept device. Not for sale.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="fallback-note">
+    <span class="note-general">This is the still version. The moving one needs a browser with WebGL and JavaScript turned on.</span>
+    <span class="note-file">This page was opened straight from disk. To see it move, serve the folder over http: run <strong>python3 -m http.server</strong> inside it, then open <strong>localhost:8000</strong>.</span>
+  </p>
+
+  <div id="explore-bar" role="group" aria-label="Explore ORBIT ONE" hidden>
+    <p id="explore-help">Drag to turn ORBIT ONE<span class="sr-only">. You can also tap either side of the phone or use the arrow keys. Press Escape to go back.</span></p>
+    <button id="explore-exit" type="button" aria-describedby="explore-help">Back to the story</button>
+  </div>
+
+  <div class="cursor" aria-hidden="true">
+    <i class="cursor-dot"></i>
+    <i class="cursor-orbit"><i class="cursor-satellite"></i></i>
+  </div>
+
+  <div id="loader" role="status">
+    <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false">
+      <ellipse cx="80" cy="80" rx="74" ry="30"/>
+      <circle class="loader-dot" r="3"/>
+    </svg>
+    <span class="sr-only">Loading</span>
+  </div>
+
+  <noscript><style>#loader{display:none}</style></noscript>
+
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="js/main.js" onerror="document.documentElement.classList.add('no-webgl')"></script>
+</body>
+</html>
